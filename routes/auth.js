@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const asyncHandler = require('../utils/asyncHandler');
+const validate = require('../middleware/validate');
+const authMiddleware = require('../middleware/authMiddleware');
+const { registerSchema, loginSchema, googleSchema } = require('../validations/authValidation');
+const authController = require('../controllers/authController');
+router.post('/register', validate(registerSchema), asyncHandler(authController.register));
+router.post('/login', validate(loginSchema), asyncHandler(authController.login));
+router.post('/google', validate(googleSchema), asyncHandler(authController.googleLogin));
+router.post('/refresh', asyncHandler(authController.refresh));
+router.post('/logout', authMiddleware, asyncHandler(authController.logout));
+module.exports = router;
